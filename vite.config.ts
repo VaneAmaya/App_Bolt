@@ -7,8 +7,13 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
-  base: './',          // 👈 importante para rutas en Azure
+  base: './', // ✅ importante para rutas relativas (Azure)
   build: {
-    outDir: 'dist',    // 👈 carpeta que Azure usa para desplegar
+    outDir: 'dist', // ✅ carpeta que Azure desplegará
+    emptyOutDir: true, // 🧹 limpia la carpeta antes de cada build
+  },
+  server: {
+    port: 5173, // 🔧 opcional: asegura puerto por defecto para desarrollo
+    open: true, // 🔧 abre el navegador automáticamente
   },
 })
